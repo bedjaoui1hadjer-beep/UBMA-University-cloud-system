@@ -47,7 +47,7 @@
   border-radius: 28px;
   background: #fff;
   padding: 8px;
-  box-shadow: 0 0 0 3px var(--color-saffron), 0 0 0 8px rgba(255, 255, 255, 0.10), 0 18px 34px -8px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 3px var(--color-aqua), 0 0 0 8px rgba(255, 255, 255, 0.10), 0 18px 34px -8px rgba(0, 0, 0, 0.5);
   transition: width var(--duration-slow) var(--ease), height var(--duration-slow) var(--ease), border-radius var(--duration-slow) var(--ease);
 }
 
@@ -56,7 +56,7 @@
   height: 48px;
   padding: 3px;
   border-radius: 14px;
-  box-shadow: 0 0 0 2px var(--color-saffron);
+  box-shadow: 0 0 0 2px var(--color-aqua);
 }
 
 .logo-text {
@@ -134,7 +134,7 @@
 .nav-item.active {
   background: var(--color-sidebar-active);
   color: #fff;
-  box-shadow: 0 6px 16px -4px rgba(215, 38, 61, 0.55);
+  box-shadow: 0 6px 16px -4px rgba(91, 61, 245, 0.55);
 }
 
 .nav-item.active::before {
@@ -145,7 +145,7 @@
   transform: translateY(-50%);
   width: 3px;
   height: 20px;
-  background: var(--color-saffron);
+  background: var(--color-aqua);
   border-radius: 0 3px 3px 0;
 }
 
@@ -182,7 +182,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #D7263D, #FF6B35);
+  background: linear-gradient(135deg, #5B3DF5, #14B8A6);
   color: white;
   display: flex;
   align-items: center;
@@ -364,7 +364,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #D7263D, #FF6B35);
+  background: linear-gradient(135deg, #5B3DF5, #14B8A6);
   color: white;
   display: flex;
   align-items: center;
@@ -457,8 +457,8 @@
 /* ---------- Vibrant shell ---------- */
 .sidebar {
   background:
-    radial-gradient(420px 300px at 0% 0%, rgba(255, 180, 0, 0.16), transparent 65%),
-    radial-gradient(380px 320px at 100% 100%, rgba(215, 38, 61, 0.30), transparent 65%),
+    radial-gradient(420px 300px at 0% 0%, rgba(45, 212, 191, 0.16), transparent 65%),
+    radial-gradient(380px 320px at 100% 100%, rgba(91, 61, 245, 0.30), transparent 65%),
     linear-gradient(180deg, #0C4A38 0%, #072A20 100%);
 }
 
@@ -492,8 +492,8 @@
   margin-top: 4px;
   padding: 3px 12px;
   border-radius: var(--radius-full);
-  background: var(--color-saffron);
-  color: #3A2600;
+  background: var(--color-aqua);
+  color: #05302A;
   font-weight: var(--weight-bold);
   font-size: var(--text-xs);
 }
@@ -514,7 +514,7 @@
 .nav-item:hover { transform: translateX(3px); }
 .sidebar.collapsed .nav-item:hover { transform: none; }
 .nav-item { transition: background var(--duration) var(--ease), color var(--duration) var(--ease), transform var(--duration) var(--ease); }
-.nav-item.active { box-shadow: 0 8px 18px -6px rgba(215, 38, 61, 0.7); }
+.nav-item.active { box-shadow: 0 8px 18px -6px rgba(91, 61, 245, 0.7); }
 
 .user-profile { background: rgba(255, 255, 255, 0.07); }
 
@@ -530,15 +530,15 @@
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 4px;
-  background: linear-gradient(90deg, #D7263D 0 34%, #FFB400 34% 67%, #0E9F6E 67% 100%);
+  background: linear-gradient(90deg, #5B3DF5 0 34%, #2DD4BF 34% 67%, #0E9F6E 67% 100%);
 }
 
 .page-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; }
 
 .workspace {
   background:
-    radial-gradient(900px 420px at 100% 0%, rgba(255, 180, 0, 0.16), transparent 60%),
-    radial-gradient(760px 420px at 0% 100%, rgba(215, 38, 61, 0.08), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, rgba(45, 212, 191, 0.16), transparent 60%),
+    radial-gradient(760px 420px at 0% 100%, rgba(91, 61, 245, 0.08), transparent 60%),
     var(--color-bg);
 }
 

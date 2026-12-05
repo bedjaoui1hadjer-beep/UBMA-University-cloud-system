@@ -1,18 +1,18 @@
 /* ============================================================
    UBMA University Cloud — Emblem Design System
-   Crimson / emerald / saffron, light workspace + deep-green sidebar
+   Violet / emerald / aqua, light workspace + deep-green sidebar
    ============================================================ */
 
 :root {
-  /* Brand — taken from the UBMA emblem: crimson + emerald, with a saffron spark */
-  --color-primary: #D7263D;
-  --color-primary-hover: #B81D32;
-  --color-primary-light: rgba(215, 38, 61, 0.10);
-  --color-primary-muted: rgba(215, 38, 61, 0.22);
+  /* Brand — emerald from the UBMA emblem, with violet, azure and aqua */
+  --color-primary: #5B3DF5;
+  --color-primary-hover: #4A2DD6;
+  --color-primary-light: rgba(91, 61, 245, 0.10);
+  --color-primary-muted: rgba(91, 61, 245, 0.22);
   --color-accent: #0B8A5E;
   --color-accent-hover: #087350;
   --color-accent-light: rgba(14, 159, 110, 0.13);
-  --color-saffron: #FFB400;
+  --color-aqua: #2DD4BF;
   --color-azure: #2563EB;
   --color-violet: #7C3AED;
 
@@ -23,7 +23,7 @@
   --color-surface-sunken: #EAF1ED;
   --color-sidebar: #0A3D2E;
   --color-sidebar-hover: rgba(255, 255, 255, 0.09);
-  --color-sidebar-active: #D7263D;
+  --color-sidebar-active: #5B3DF5;
   --color-sidebar-border: rgba(255, 255, 255, 0.10);
   --color-topbar: #FFFFFF;
 
@@ -38,29 +38,29 @@
   /* Borders */
   --color-border: rgba(18, 35, 27, 0.10);
   --color-border-strong: rgba(18, 35, 27, 0.20);
-  --color-border-focus: rgba(215, 38, 61, 0.50);
+  --color-border-focus: rgba(91, 61, 245, 0.50);
 
   /* Semantic */
   --color-success: #0B8A5E;
   --color-success-bg: rgba(14, 159, 110, 0.13);
   --color-success-border: rgba(14, 159, 110, 0.35);
-  --color-warning: #B26A00;
-  --color-warning-bg: rgba(255, 180, 0, 0.22);
-  --color-warning-border: rgba(255, 180, 0, 0.55);
+  --color-warning: #B45309;
+  --color-warning-bg: rgba(245, 158, 11, 0.14);
+  --color-warning-border: rgba(245, 158, 11, 0.40);
   --color-error: #C2261B;
-  --color-error-bg: rgba(215, 38, 61, 0.10);
-  --color-error-border: rgba(215, 38, 61, 0.35);
+  --color-error-bg: rgba(194, 38, 27, 0.09);
+  --color-error-border: rgba(194, 38, 27, 0.32);
   --color-info: #2563EB;
   --color-info-bg: rgba(37, 99, 235, 0.10);
   --color-info-border: rgba(37, 99, 235, 0.30);
 
   /* Charts */
-  --chart-1: #D7263D;
+  --chart-1: #5B3DF5;
   --chart-2: #0E9F6E;
-  --chart-3: #FFB400;
+  --chart-3: #2DD4BF;
   --chart-4: #2563EB;
   --chart-5: #7C3AED;
-  --chart-6: #FF6B35;
+  --chart-6: #14B8A6;
 
   /* Typography */
   --font-display: 'Sora', 'Plus Jakarta Sans', sans-serif;
@@ -110,7 +110,7 @@
   --shadow-md: 0 8px 18px -4px rgba(10, 61, 46, 0.16), 0 2px 6px rgba(10, 61, 46, 0.08);
   --shadow-lg: 0 16px 30px -8px rgba(10, 61, 46, 0.22), 0 4px 10px rgba(10, 61, 46, 0.08);
   --shadow-xl: 0 26px 48px -12px rgba(10, 61, 46, 0.30), 0 8px 16px rgba(10, 61, 46, 0.10);
-  --shadow-focus: 0 0 0 3px rgba(215, 38, 61, 0.30);
+  --shadow-focus: 0 0 0 3px rgba(91, 61, 245, 0.30);
 
   /* Layout */
   --sidebar-width: 292px;
@@ -177,7 +177,7 @@ table { border-collapse: collapse; width: 100%; }
   background: rgba(10, 61, 46, 0.25);
   border-radius: var(--radius-full);
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(215, 38, 61, 0.55); }
+::-webkit-scrollbar-thumb:hover { background: rgba(91, 61, 245, 0.55); }
 
 .sr-only {
   position: absolute;
@@ -204,7 +204,7 @@ table { border-collapse: collapse; width: 100%; }
   padding: 10px var(--space-5);
   background: var(--color-error-bg);
   border-bottom: 1px solid var(--color-error-border);
-  color: #9B1C2E;
+  color: #9B1C1C;
   font-size: var(--text-sm);
 }
 
