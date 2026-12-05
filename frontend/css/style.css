@@ -1,66 +1,70 @@
 /* ============================================================
-   UBMA University Cloud — Dark Blue Design System
-   Premium enterprise SaaS theme
+   UBMA University Cloud — Emblem Design System
+   Crimson / emerald / saffron, light workspace + deep-green sidebar
    ============================================================ */
 
 :root {
-  /* Brand — Dark blue */
-  --color-primary: #3B82F6;
-  --color-primary-hover: #2563EB;
-  --color-primary-light: rgba(59, 130, 246, 0.12);
-  --color-primary-muted: rgba(59, 130, 246, 0.25);
-  --color-accent: #22D3EE;
-  --color-accent-hover: #06B6D4;
-  --color-accent-light: rgba(34, 211, 238, 0.12);
+  /* Brand — taken from the UBMA emblem: crimson + emerald, with a saffron spark */
+  --color-primary: #D7263D;
+  --color-primary-hover: #B81D32;
+  --color-primary-light: rgba(215, 38, 61, 0.10);
+  --color-primary-muted: rgba(215, 38, 61, 0.22);
+  --color-accent: #0B8A5E;
+  --color-accent-hover: #087350;
+  --color-accent-light: rgba(14, 159, 110, 0.13);
+  --color-saffron: #FFB400;
+  --color-azure: #2563EB;
+  --color-violet: #7C3AED;
 
   /* Surfaces */
-  --color-bg: #080F1E;
-  --color-surface: #111D33;
-  --color-surface-raised: #16243B;
-  --color-surface-sunken: #0D172B;
-  --color-sidebar: #0B1426;
-  --color-sidebar-hover: #1B2B45;
-  --color-sidebar-active: #1B2B45;
-  --color-sidebar-border: rgba(148, 163, 184, 0.1);
-  --color-topbar: #0D172B;
+  --color-bg: #F1F6F3;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-sunken: #EAF1ED;
+  --color-sidebar: #0A3D2E;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.09);
+  --color-sidebar-active: #D7263D;
+  --color-sidebar-border: rgba(255, 255, 255, 0.10);
+  --color-topbar: #FFFFFF;
 
   /* Text */
-  --color-text: #F1F5F9;
-  --color-text-secondary: #94A3B8;
-  --color-text-muted: #64748B;
-  --color-text-inverse: #F1F5F9;
-  --color-text-sidebar: #94A3B8;
-  --color-text-sidebar-active: #F1F5F9;
+  --color-text: #12231B;
+  --color-text-secondary: #41574C;
+  --color-text-muted: #6A8076;
+  --color-text-inverse: #FFFFFF;
+  --color-text-sidebar: #BFE5D3;
+  --color-text-sidebar-active: #FFFFFF;
 
   /* Borders */
-  --color-border: rgba(148, 163, 184, 0.12);
-  --color-border-strong: rgba(148, 163, 184, 0.22);
-  --color-border-focus: rgba(59, 130, 246, 0.45);
+  --color-border: rgba(18, 35, 27, 0.10);
+  --color-border-strong: rgba(18, 35, 27, 0.20);
+  --color-border-focus: rgba(215, 38, 61, 0.50);
 
   /* Semantic */
-  --color-success: #22C55E;
-  --color-success-bg: rgba(34, 197, 94, 0.12);
-  --color-success-border: rgba(34, 197, 94, 0.3);
-  --color-warning: #F59E0B;
-  --color-warning-bg: rgba(245, 158, 11, 0.12);
-  --color-warning-border: rgba(245, 158, 11, 0.3);
-  --color-error: #EF4444;
-  --color-error-bg: rgba(239, 68, 68, 0.12);
-  --color-error-border: rgba(239, 68, 68, 0.3);
-  --color-info: #38BDF8;
-  --color-info-bg: rgba(56, 189, 248, 0.12);
-  --color-info-border: rgba(56, 189, 248, 0.3);
+  --color-success: #0B8A5E;
+  --color-success-bg: rgba(14, 159, 110, 0.13);
+  --color-success-border: rgba(14, 159, 110, 0.35);
+  --color-warning: #B26A00;
+  --color-warning-bg: rgba(255, 180, 0, 0.22);
+  --color-warning-border: rgba(255, 180, 0, 0.55);
+  --color-error: #C2261B;
+  --color-error-bg: rgba(215, 38, 61, 0.10);
+  --color-error-border: rgba(215, 38, 61, 0.35);
+  --color-info: #2563EB;
+  --color-info-bg: rgba(37, 99, 235, 0.10);
+  --color-info-border: rgba(37, 99, 235, 0.30);
 
   /* Charts */
-  --chart-1: #3B82F6;
-  --chart-2: #22D3EE;
-  --chart-3: #22C55E;
-  --chart-4: #F59E0B;
-  --chart-5: #A78BFA;
-  --chart-6: #F472B6;
+  --chart-1: #D7263D;
+  --chart-2: #0E9F6E;
+  --chart-3: #FFB400;
+  --chart-4: #2563EB;
+  --chart-5: #7C3AED;
+  --chart-6: #FF6B35;
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Sora', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -95,21 +99,21 @@
 
   /* Radii */
   --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-xl: 14px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.25);
-  --shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  --shadow-xs: 0 1px 2px rgba(10, 61, 46, 0.08);
+  --shadow-sm: 0 2px 6px rgba(10, 61, 46, 0.10), 0 1px 2px rgba(10, 61, 46, 0.06);
+  --shadow-md: 0 8px 18px -4px rgba(10, 61, 46, 0.16), 0 2px 6px rgba(10, 61, 46, 0.08);
+  --shadow-lg: 0 16px 30px -8px rgba(10, 61, 46, 0.22), 0 4px 10px rgba(10, 61, 46, 0.08);
+  --shadow-xl: 0 26px 48px -12px rgba(10, 61, 46, 0.30), 0 8px 16px rgba(10, 61, 46, 0.10);
+  --shadow-focus: 0 0 0 3px rgba(215, 38, 61, 0.30);
 
   /* Layout */
-  --sidebar-width: 260px;
+  --sidebar-width: 292px;
   --sidebar-collapsed: 72px;
   --topbar-height: 64px;
   --content-max: 1400px;
@@ -170,10 +174,10 @@ table { border-collapse: collapse; width: 100%; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(10, 61, 46, 0.25);
   border-radius: var(--radius-full);
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
+::-webkit-scrollbar-thumb:hover { background: rgba(215, 38, 61, 0.55); }
 
 .sr-only {
   position: absolute;
@@ -200,14 +204,14 @@ table { border-collapse: collapse; width: 100%; }
   padding: 10px var(--space-5);
   background: var(--color-error-bg);
   border-bottom: 1px solid var(--color-error-border);
-  color: #FCA5A5;
+  color: #9B1C2E;
   font-size: var(--text-sm);
 }
 
 .connection-banner.ok {
   background: var(--color-success-bg);
   border-color: var(--color-success-border);
-  color: #86EFAC;
+  color: #07694A;
 }
 
 .connection-banner .banner-action {
