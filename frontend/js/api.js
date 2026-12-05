@@ -5,7 +5,7 @@
 
 import { getState, setState } from './state.js';
 
-const BASE_URL = 'http://localhost:8000/api';
+const BASE_URL = 'https://ubma-university-cloud-system.onrender.com/api';
 
 export class ApiError extends Error {
   constructor(message, status = 0, code = null, details = null) {
