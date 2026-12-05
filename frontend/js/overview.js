@@ -22,6 +22,8 @@ export function renderOverview(workspace) {
     if (s.department) deptCounts[s.department] = (deptCounts[s.department] || 0) + 1;
   });
   const maxDept = Math.max(...Object.values(deptCounts), 1);
+  const totalDeptStudents = Object.values(deptCounts).reduce((a, b) => a + b, 0) || 1;
+  const chartColors = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
 
   const recentStudents = [...students]
     .sort((a, b) => String(b.enrollment_date || '').localeCompare(String(a.enrollment_date || '')))
@@ -54,18 +56,18 @@ export function renderOverview(workspace) {
       <div class="welcome-banner">
         <div class="welcome-text">
           <h2>Welcome back, Admin</h2>
-          <p>UBMA University Cloud · Academic management overview</p>
+          <p>Here's what's happening across your university today.</p>
         </div>
         <div class="welcome-date">${esc(today)}</div>
       </div>
 
       ${
         offline
-          ? `<div class="panel" style="margin-bottom:var(--space-5);border-color:var(--color-error-border);background:var(--color-error-bg)">
+          ? `<div class="panel notice-warn" style="margin-bottom:var(--space-5)">
               <div class="panel-body" style="display:flex;gap:var(--space-3);align-items:flex-start">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <div>
-                  <div style="font-weight:600;font-size:var(--text-sm)">Backend unavailable</div>
+                  <div class="notice-title" style="font-weight:600;font-size:var(--text-sm)">Backend unavailable</div>
                   <div style="font-size:var(--text-xs);color:var(--color-text-secondary);margin-top:4px">Live metrics cannot be retrieved. Start the API server to load real data. No sample records are shown.</div>
                 </div>
               </div>
@@ -75,7 +77,7 @@ export function renderOverview(workspace) {
 
       <div class="metrics-row">
         <div class="metric-card">
-          <div class="metric-icon indigo">
+          <div class="metric-icon t1">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <div class="metric-label">Total Students</div>
@@ -83,7 +85,7 @@ export function renderOverview(workspace) {
           <div class="metric-change neutral">${offline ? 'Unavailable' : 'Active records'}</div>
         </div>
         <div class="metric-card">
-          <div class="metric-icon cyan">
+          <div class="metric-icon t2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
           <div class="metric-label">Total Courses</div>
@@ -91,7 +93,7 @@ export function renderOverview(workspace) {
           <div class="metric-change neutral">${offline ? 'Unavailable' : 'Course offerings'}</div>
         </div>
         <div class="metric-card">
-          <div class="metric-icon emerald">
+          <div class="metric-icon t3">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
           </div>
           <div class="metric-label">Enrollments</div>
@@ -99,7 +101,7 @@ export function renderOverview(workspace) {
           <div class="metric-change neutral">${offline ? 'Unavailable' : 'Active enrollments'}</div>
         </div>
         <div class="metric-card">
-          <div class="metric-icon amber">
+          <div class="metric-icon t4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
           <div class="metric-label">Average GPA</div>
@@ -124,10 +126,10 @@ export function renderOverview(workspace) {
                     ${Object.entries(deptCounts)
                       .sort((a, b) => b[1] - a[1])
                       .map(
-                        ([dept, count]) => `
-                      <div class="hbar-item">
+                        ([dept, count], i) => `
+                      <div class="hbar-item" tabindex="0" data-tip="${esc(dept)} · ${count} student${count !== 1 ? 's' : ''} (${Math.round((count / totalDeptStudents) * 100)}%)">
                         <div class="hbar-label" title="${esc(dept)}">${esc(dept)}</div>
-                        <div class="hbar-track"><div class="hbar-fill" style="width:${(count / maxDept) * 100}%"></div></div>
+                        <div class="hbar-track"><div class="hbar-fill" style="width:${(count / maxDept) * 100}%;background:${chartColors[i % chartColors.length]}"></div></div>
                         <div class="hbar-value">${count}</div>
                       </div>`
                       )
@@ -152,7 +154,7 @@ export function renderOverview(workspace) {
                     ${Object.entries(semCounts)
                       .map(
                         ([sem, count]) => `
-                      <div class="chart-bar-group">
+                      <div class="chart-bar-group" tabindex="0" data-tip="${esc(sem)} · ${count} active enrollment${count !== 1 ? 's' : ''}">
                         <div class="chart-bar-value">${count}</div>
                         <div class="chart-bar" style="height:${(count / maxSem) * 100}%"></div>
                         <div class="chart-bar-label">${esc(sem)}</div>
@@ -213,9 +215,9 @@ export function renderOverview(workspace) {
                     ${popularCourses
                       .map(
                         (c) => `
-                      <div class="hbar-item">
+                      <div class="hbar-item" tabindex="0" data-tip="${esc(c.name)} · ${c.current_enrollment || 0} enrolled">
                         <div class="hbar-label" title="${esc(c.name)}">${esc(c.name)}</div>
-                        <div class="hbar-track"><div class="hbar-fill" style="width:${((c.current_enrollment || 0) / maxEnroll) * 100}%;background:var(--chart-2)"></div></div>
+                        <div class="hbar-track"><div class="hbar-fill" style="width:${((c.current_enrollment || 0) / maxEnroll) * 100}%;background:var(--chart-3)"></div></div>
                         <div class="hbar-value">${c.current_enrollment || 0}</div>
                       </div>`
                       )
@@ -226,11 +228,9 @@ export function renderOverview(workspace) {
         </div>
       </div>
 
-      <div style="margin-top:var(--space-5)">
-        <div class="panel">
-          <div class="panel-header"><div class="panel-title">Quick Actions</div></div>
-          <div class="panel-body">
-            <div class="quick-actions">
+      <div class="quick-bar">
+        <div class="quick-bar-title">Quick Actions</div>
+        <div class="quick-actions">
               <button class="btn btn-primary" data-goto="students">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Add Student
@@ -248,8 +248,6 @@ export function renderOverview(workspace) {
                 View Analytics
               </button>
             </div>
-          </div>
-        </div>
       </div>
     </div>
   `;
